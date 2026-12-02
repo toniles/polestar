@@ -1266,6 +1266,41 @@ fn suggestions_lists_every_leveling_guide_for_the_level_best_first_else_the_near
 	assert_eq!(out, json!([["test/human-1", "test/alliance-5", "test/alliance-wide"], ["test/alliance-30"]]));
 }
 
+// An item-started accept without a collect tells the player to use the held item (#4967).
+#[test]
+fn item_started_accept_without_a_collect_says_to_use_the_held_item_4967() {
+	let guides = r#"
+		local ok, err = Polestar.RegisterGuide({ id = "test/item", pack = "test", title = "Item", faction = "Horde", minLevel = 10, maxLevel = 20, steps = {
+			{ title = "Field of Giants", goals = {
+				{ t = "goto", text = "Field of Giants", map = 1429, x = 44.7, y = 70.7 },
+				{ t = "accept", quest = 3513, title = "The Runed Scroll", item = 10621, itemName = "Runed Scroll", note = "Keep it" },
+				{ t = "level", level = 20 },
+			} },
+		} })
+		assert(ok, err)
+	"#;
+	let out = run1(Run {
+		guides,
+		before: r#"stub.world.faction = "Horde"; stub.world.race = "Undead"; stub.world.class = "WARLOCK"; stub.world.level = 18"#,
+		script: r#"
+			E.SetGuide("test/item"); flush()
+			local function shape()
+				local v = E.GetStepView(1)
+				local s = v.goals[2].starter
+				return { held = s and s.held or false, item = s and s.item or false }
+			end
+			local r = { absent = shape() }
+			stub.world.addItem(10621, 1); flush(); r.held = shape()
+			stub.world.accept(3513, {}); flush(); r.taken = shape()
+			emit(r)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["absent"]["held"], false);
+	assert_eq!(out["held"], json!({ "held": true, "item": "Runed Scroll" }));
+	assert_eq!(out["taken"]["held"], false);
+}
+
 // A quest that starts from an item the player must first get (here a rare elite's drop) reads as the quest, not
 // as "Collect" + "Accept": the view says which of the two rows stands for both, and how the item is got.
 #[test]

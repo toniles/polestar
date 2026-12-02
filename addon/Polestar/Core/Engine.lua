@@ -15877,6 +15877,10 @@ function Own.stepView(i)
 					break
 				end
 			end
+			if not av.folded and not av.starter and av.status ~= "done" and av.status ~= "skipped"
+				and (Compat().GetItemCount(ag.item) or 0) > 0 then
+				av.starter = { item = ns.Names.Item(ag.item) or ag.itemName, held = true }
+			end
 		end
 	end
 	-- A "Go to" naming the step's own place repeats a field group's header;
