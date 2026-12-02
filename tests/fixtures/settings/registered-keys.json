@@ -318,6 +318,7 @@
 	"qol.autoRepair",
 	"qol.availableQuests",
 	"qol.bagGlow",
+	"qol.bagInInstances",
 	"qol.bagSpace",
 	"qol.bagsLow",
 	"qol.boostedRest",

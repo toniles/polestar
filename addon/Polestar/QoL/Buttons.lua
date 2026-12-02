@@ -3641,7 +3641,9 @@ local bagTooltip
 
 local function applyBag(b)
 	local Space = QoL.Space
-	local low = Buttons.Shown() and Space and Space.Low()
+	local keep = QoL.On("bagInInstances") and ns.GuideAwayInside() and ns.Get("ui.shown") ~= false
+		and not ns.Hidden() and not ns.PauseHides("window")
+	local low = (Buttons.Shown() or keep) and Space and Space.Low()
 	local s = low and Space.Spare()
 	local j = low and not s and Space.Junk()
 	b.spare, b.junk = s or nil, j or nil

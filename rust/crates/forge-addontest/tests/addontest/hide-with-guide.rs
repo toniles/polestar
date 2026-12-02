@@ -286,3 +286,32 @@ fn a_command_that_asks_for_the_arrow_says_so_only_while_the_guide_hides_the_arro
 	assert_eq!(run(false, false), quiet, "the arrow stays with the guide hidden: nothing to say");
 	assert_eq!(run(true, true), quiet);
 }
+
+#[test]
+fn bag_button_can_stay_during_instance_hide_without_the_other_buttons() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_qol.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Core/Compat.lua", "Theme/Theme.xml", "QoL/QoL.xml"])],
+		login: true,
+		script: format!(r#"{KEPT_BUTTONS}
+		Polestar.SetGuideAwayInside(true)
+		shown()
+		Polestar.Set("qol.bagInInstances", true)
+		shown()
+		Polestar.SetHidden(true)
+		shown()
+		Polestar.SetHidden(false)
+		Polestar.SetPaused(true, "hand")
+		shown()
+		Polestar.SetPaused(false, "hand")
+		Polestar.Set("ui.shown", false)
+		shown()
+		"#),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!([false, false, false, false, false, false]));
+	assert_eq!(out[1], json!([false, false, false, false, false, true]));
+	assert_eq!(out[2], json!([false, false, false, false, false, false]));
+	assert_eq!(out[3], json!([false, false, false, false, false, false]));
+	assert_eq!(out[4], json!([false, false, false, false, false, false]));
+}

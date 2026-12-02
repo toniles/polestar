@@ -70,6 +70,7 @@ local defaults = {
 	itemMarks = true,        -- junk and keep marks: Ctrl+Alt-click and the two mark keys (QoL/Marks.lua)
 	itemMarksClick = true,   -- ... Ctrl+Alt-click cycles the marks (off: only the keys mark)
 	bagSpace = true,         -- free bag slots: the junk button and the bags-full banner
+	bagInInstances = false, -- keep the bag button while the guide waits out an instance
 	bagsLow = 2,             -- ... at this many free slots or fewer
 	spareBag = false,        -- ... offer to put a bag from the bags in an empty bag slot first, on a press (QoL/Space.lua, #2369)
 	rewardHighlight = true,

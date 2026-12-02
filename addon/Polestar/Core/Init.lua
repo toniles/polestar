@@ -1320,6 +1320,7 @@ end
 -- (ui.instance "hide") takes them too; a combat hide leaves them. Hiding
 -- Polestar takes them all, and so does the pause (ns.PauseHides).
 local awayInside = false
+function ns.GuideAwayInside() return awayInside end
 function ns.GuideShown()
 	return not hidden and not ns.PauseHides("window") and ns.GuideWindowOn()
 end
